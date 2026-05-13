@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Mockup – Restaurant Booking</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#eef0f5;color:#333}
+a{text-decoration:none;color:inherit}
+
+/* ── Nav ── */
+nav{background:#1a1a2e;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:60px;position:sticky;top:0;z-index:100}
+.brand{font-size:1.3rem;font-weight:800;color:#e94560;letter-spacing:.5px}
+nav ul{list-style:none;display:flex;gap:1.5rem;font-size:.9rem}
+nav ul li a,nav ul li span{color:#ccc;cursor:pointer}
+nav ul li a:hover,nav ul li span:hover{color:#fff}
+.nav-user{background:#e94560;color:#fff;padding:.25rem .75rem;border-radius:20px;font-size:.8rem;font-weight:600}
+
+/* ── Shared layout ── */
+.page{max-width:1100px;margin:0 auto;padding:2rem 1.5rem}
+.screen-label{background:#e94560;color:#fff;font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:.3rem .8rem;border-radius:4px;display:inline-block;margin-bottom:1.25rem}
+h1{font-size:2.2rem;margin-bottom:.5rem}
+h2{font-size:1.5rem;margin-bottom:1rem}
+h3{font-size:1.1rem;margin-bottom:.4rem}
+p{color:#666;font-size:.9rem;line-height:1.5}
+
+/* ── Buttons ── */
+.btn{display:inline-block;padding:.55rem 1.15rem;border:none;border-radius:7px;font-size:.88rem;font-weight:600;cursor:pointer;transition:opacity .15s}
+.btn:hover{opacity:.87}
+.btn-primary{background:#e94560;color:#fff}
+.btn-secondary{background:#1a1a2e;color:#fff}
+.btn-success{background:#22c55e;color:#fff}
+.btn-danger{background:#ef4444;color:#fff}
+.btn-sm{padding:.3rem .7rem;font-size:.78rem}
+.flex-gap{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+
+/* ── Cards ── */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.25rem;margin-top:1.25rem}
+.card{background:#fff;border-radius:12px;padding:1.4rem;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.card img{width:100%;height:155px;object-fit:cover;border-radius:8px;margin-bottom:.9rem}
+.tag{display:inline-block;background:#f0f0f5;color:#555;font-size:.75rem;padding:.2rem .6rem;border-radius:20px;margin-bottom:.5rem}
+.price{font-weight:700;color:#1a1a2e;font-size:1rem;margin-top:.4rem}
+
+/* ── Auth ── */
+.auth-box{max-width:420px;margin:3rem auto;background:#fff;padding:2.5rem 2rem;border-radius:14px;box-shadow:0 6px 28px rgba(0,0,0,.1)}
+.auth-box h2{text-align:center;margin-bottom:1.5rem;font-size:1.6rem}
+.form-group{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
+label{font-size:.82rem;font-weight:600;color:#555}
+input,select,textarea{padding:.6rem .85rem;border:1.5px solid #e0e0e0;border-radius:8px;font-size:.92rem;background:#fafafa;width:100%}
+input:focus,select:focus{border-color:#e94560;outline:none;background:#fff}
+textarea{min-height:80px;resize:vertical}
+.divider{text-align:center;color:#aaa;font-size:.82rem;margin:.5rem 0}
+
+/* ── Tables (HTML table) ── */
+.data-table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.data-table th{background:#1a1a2e;color:#fff;padding:.75rem 1rem;text-align:left;font-size:.85rem}
+.data-table td{padding:.7rem 1rem;border-bottom:1px solid #f2f2f2;font-size:.875rem}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:#fafafa}
+
+/* ── Badge ── */
+.badge{display:inline-block;padding:.2rem .65rem;border-radius:20px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.badge-pending{background:#fef3c7;color:#d97706}
+.badge-confirmed{background:#d1fae5;color:#059669}
+.badge-cancelled{background:#fee2e2;color:#dc2626}
+
+/* ── AI panel ── */
+.ai-box{background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);border:1.5px solid #f6d860;border-radius:12px;padding:1.25rem 1.5rem;margin-top:1.2rem}
+.ai-box h4{color:#92400e;margin-bottom:.75rem;font-size:1rem;display:flex;align-items:center;gap:.4rem}
+.ai-box .dish-row{display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.6rem}
+.ai-box .dish-name{font-weight:700;color:#1a1a2e;min-width:170px;font-size:.88rem}
+.ai-box .dish-reason{color:#555;font-size:.85rem;line-height:1.45}
+.sparkle{font-size:1rem}
+
+/* ── Booking steps ── */
+.step-card{background:#fff;border-radius:12px;padding:1.4rem;box-shadow:0 2px 10px rgba(0,0,0,.07);margin-bottom:1.2rem}
+.step-card h3{color:#e94560;margin-bottom:1rem;font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.inline-fields{display:grid;grid-template-columns:1fr 1fr 100px;gap:.75rem}
+.table-option{border:2px solid #e0e0e0;border-radius:10px;padding:.75rem 1rem;cursor:pointer;margin-bottom:.6rem;display:flex;justify-content:space-between;align-items:center;font-size:.88rem}
+.table-option.selected{border-color:#e94560;background:#fff5f7}
+.table-option .seats{color:#888;font-size:.8rem}
+
+/* ── Admin sidebar ─────────────────────────── */
+.admin-layout{display:grid;grid-template-columns:220px 1fr;gap:1.5rem;max-width:1100px;margin:0 auto;padding:2rem 1.5rem}
+.sidebar{background:#fff;border-radius:12px;padding:1.25rem;box-shadow:0 2px 10px rgba(0,0,0,.07);height:fit-content}
+.sidebar h4{color:#aaa;font-size:.72rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:.85rem}
+.sidebar-link{display:block;padding:.55rem .8rem;border-radius:8px;font-size:.88rem;color:#444;margin-bottom:.25rem;cursor:pointer}
+.sidebar-link:hover{background:#f5f5f5}
+.sidebar-link.active{background:#fff5f7;color:#e94560;font-weight:600}
+.sidebar-link .icon{margin-right:.5rem}
+
+/* ── Stat cards ── */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
+.stat-card{background:#fff;border-radius:12px;padding:1.25rem;box-shadow:0 2px 10px rgba(0,0,0,.07);text-align:center}
+.stat-card .num{font-size:2rem;font-weight:800;color:#e94560}
+.stat-card .lbl{font-size:.8rem;color:#888;margin-top:.2rem}
+
+/* ── Section separator for the mockup page ── */
+.screen-sep{border:none;border-top:3px dashed #ddd;margin:3rem 0}
+.screen-title{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#aaa;text-align:center;margin-bottom:2rem}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     SCREEN 1 — HOME
+════════════════════════════════════════════════════ -->
+<nav>
+  <span class="brand">TableBook</span>
+  <ul>
+    <li><a href="#">Restaurants</a></li>
+    <li><a href="#">Login</a></li>
+    <li><a href="#">Register</a></li>
+  </ul>
+</nav>
+
+<div class="page" id="home">
+  <div class="screen-label">Screen 1 — Home</div>
+  <div style="text-align:center;padding:3rem 0 2.5rem">
+    <h1 style="font-size:2.8rem;font-weight:900;line-height:1.2">Book Your<br><span style="color:#e94560">Perfect Table</span></h1>
+    <p style="font-size:1.05rem;max-width:520px;margin:1rem auto 2rem">Discover restaurants, pick a date and time, and let our AI recommend the perfect dishes for your mood.</p>
+    <div class="flex-gap" style="justify-content:center;gap:1rem">
+      <a class="btn btn-primary" style="font-size:1rem;padding:.7rem 1.6rem" href="#">Browse Restaurants</a>
+      <a class="btn btn-secondary" style="font-size:1rem;padding:.7rem 1.6rem" href="#">Get Started</a>
+    </div>
+  </div>
+  <div class="card-grid" style="max-width:900px;margin:0 auto">
+    <div class="card" style="border-left:4px solid #e94560">
+      <h3>Search &amp; Discover</h3>
+      <p>Browse restaurants by cuisine and find the right vibe for any occasion.</p>
+    </div>
+    <div class="card" style="border-left:4px solid #1a1a2e">
+      <h3>Real-time Availability</h3>
+      <p>See which tables are open for your party size and preferred time slot.</p>
+    </div>
+    <div class="card" style="border-left:4px solid #f6d860">
+      <h3>AI Dish Recommendations</h3>
+      <p>Tell us your mood and GPT-4o picks 3 dishes from the menu just for you.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="screen-sep">
+
+<!-- ═══════════════════════════════════════════════════
+     SCREEN 2 — RESTAURANT LIST
+════════════════════════════════════════════════════ -->
+<nav>
+  <span class="brand">TableBook</span>
+  <ul>
+    <li><a href="#">Restaurants</a></li>
+    <li><span class="nav-user">Sofia M.</span></li>
+    <li><a href="#">My Bookings</a></li>
+    <li><a href="#">Logout</a></li>
+  </ul>
+</nav>
+
+<div class="page" id="list">
+  <div class="screen-label">Screen 2 — Restaurant List</div>
+  <h2>Restaurants</h2>
+  <div class="flex-gap" style="margin-bottom:1.25rem">
+    <input placeholder="Search by name…" style="max-width:220px" value=""/>
+    <input placeholder="Filter by cuisine…" style="max-width:180px" value="Italian"/>
+    <button class="btn btn-primary">Search</button>
+  </div>
+  <div class="card-grid">
+
+    <div class="card">
+      <div style="width:100%;height:155px;border-radius:8px;margin-bottom:.9rem;background:linear-gradient(135deg,#f97316,#ea580c);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem">🍝</div>
+      <span class="tag">Italian</span>
+      <h3>La Dolce Vita</h3>
+      <p>14 Rosewood Lane, Midtown</p>
+      <p style="margin-top:.4rem">Authentic Neapolitan pasta and wood-fired pizza in a warm trattoria setting.</p>
+      <div class="flex-gap" style="margin-top:.9rem">
+        <a class="btn btn-secondary btn-sm" href="#">View Menu</a>
+        <a class="btn btn-primary btn-sm" href="#">Book Table</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="width:100%;height:155px;border-radius:8px;margin-bottom:.9rem;background:linear-gradient(135deg,#ec4899,#be185d);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem">🍣</div>
+      <span class="tag">Japanese</span>
+      <h3>Sakura Omakase</h3>
+      <p>88 Blossom St, Riverside</p>
+      <p style="margin-top:.4rem">Chef's selection omakase with the freshest seasonal sashimi and nigiri.</p>
+      <div class="flex-gap" style="margin-top:.9rem">
+        <a class="btn btn-secondary btn-sm" href="#">View Menu</a>
+        <a class="btn btn-primary btn-sm" href="#">Book Table</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="width:100%;height:155px;border-radius:8px;margin-bottom:.9rem;background:linear-gradient(135deg,#3b82f6,#1d4ed8);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem">🥐</div>
+      <span class="tag">French</span>
+      <h3>Bistro Lumière</h3>
+      <p>3 Rue de Fleurs, Uptown</p>
+      <p style="margin-top:.4rem">Classic French bistro fare — cassoulet, duck confit, and a renowned wine list.</p>
+      <div class="flex-gap" style="margin-top:.9rem">
+        <a class="btn btn-secondary btn-sm" href="#">View Menu</a>
+        <a class="btn btn-primary btn-sm" href="#">Book Table</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="screen-sep">
+
+<!-- ═══════════════════════════════════════════════════
+     SCREEN 3 — RESTAURANT DETAIL / MENU
+════════════════════════════════════════════════════ -->
+<nav>
+  <span class="brand">TableBook</span>
+  <ul>
+    <li><a href="#">Restaurants</a></li>
+    <li><span class="nav-user">Sofia M.</span></li>
+    <li><a href="#">My Bookings</a></li>
+    <li><a href="#">Logout</a></li>
+  </ul>
+</nav>
+
+<div class="page" id="detail">
+  <div class="screen-label">Screen 3 — Restaurant Detail &amp; Menu</div>
+  <h2>La Dolce Vita</h2>
+  <p style="color:#888;font-size:.9rem">Italian · 14 Rosewood Lane, Midtown</p>
+  <p style="margin-top:.5rem">Authentic Neapolitan pasta and wood-fired pizza in a warm trattoria setting.</p>
+  <div class="flex-gap" style="margin-top:1rem;margin-bottom:1.5rem">
+    <a class="btn btn-primary" href="#">Book a Table</a>
+  </div>
+
+  <h3 style="font-size:1.2rem">Menu</h3>
+
+  <p style="color:#e94560;font-weight:700;margin:1rem 0 .5rem">Starters</p>
+  <div class="card-grid">
+    <div class="card"><h3>Bruschetta al Pomodoro</h3><p>Grilled sourdough, fresh tomato, basil, extra virgin olive oil</p><p class="price">$12.00</p></div>
+    <div class="card"><h3>Burrata Caprese</h3><p>Creamy burrata, heirloom tomatoes, aged balsamic reduction</p><p class="price">$16.00</p></div>
+    <div class="card"><h3>Arancini di Riso</h3><p>Crispy risotto balls filled with mozzarella and truffle</p><p class="price">$14.00</p></div>
+  </div>
+
+  <p style="color:#e94560;font-weight:700;margin:1.25rem 0 .5rem">Main</p>
+  <div class="card-grid">
+    <div class="card"><h3>Spaghetti alla Carbonara</h3><p>Guanciale, Pecorino Romano, egg yolk, black pepper</p><p class="price">$24.00</p></div>
+    <div class="card"><h3>Risotto al Tartufo</h3><p>Arborio rice, black truffle, Parmigiano Reggiano</p><p class="price">$28.00</p></div>
+    <div class="card"><h3>Pizza Margherita DOC</h3><p>San Marzano tomato, buffalo mozzarella, fresh basil</p><p class="price">$20.00</p></div>
+  </div>
+</div>
+
+<hr class="screen-sep">
+
+<!-- ═══════════════════════════════════════════════════
+     SCREEN 4 — BOOKING FORM
+════════════════════════════════════════════════════ -->
+<nav>
+  <span class="brand">TableBook</span>
+  <ul>
+    <li><a href="#">Restaurants</a></li>
+    <li><span class="nav-user">Sofia M.</span></li>
+    <li><a href="#">My Bookings</a></li>
+    <li><a href="#">Logout</a></li>
+  </ul>
+</nav>
+
+<div class="page" id="book" style="max-width:660px">
+  <div class="screen-label">Screen 4 — Book a Table</div>
+  <h2>Book a Table at La Dolce Vita</h2>
+
+  <div class="step-card" style="margin-top:1.25rem">
+    <h3>Step 1 — Find Available Tables</h3>
+    <div class="inline-fields">
+      <div class="form-group"><label>Date</label><input type="date" value="2026-06-14"/></div>
+      <div class="form-group"><label>Time</label><input type="time" value="19:30"/></div>
+      <div class="form-group"><label>Party Size</label><input type="number" value="2"/></div>
+    </div>
+    <button class="btn btn-secondary" style="margin-top:.5rem">Check Availability</button>
+  </div>
+
+  <div class="step-card">
+    <h3>Step 2 — Select a Table &amp; Book</h3>
+    <div class="form-group" style="margin-bottom:.9rem">
+      <label>Available Tables</label>
+      <div class="table-option selected">
+        <span>Table A1 · Window seat</span>
+        <span class="seats">seats 2</span>
+      </div>
+      <div class="table-option">
+        <span>Table B3 · Garden view</span>
+        <span class="seats">seats 4</span>
+      </div>
+      <div class="table-option">
+        <span>Table C7 · Main hall</span>
+        <span class="seats">seats 2</span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>What are you in the mood for? <span style="color:#aaa;font-weight:400">(optional — AI will suggest dishes)</span></label>
+      <textarea placeholder="e.g. Something light and pasta-based, maybe with truffle…">Something indulgent with truffle, maybe a creamy pasta or risotto</textarea>
+    </div>
+    <button class="btn btn-primary" style="margin-top:.25rem">Confirm Booking</button>
+  </div>
+</div>
+
+<hr class="screen-sep">
+
+<!-- ═══════════════════════════════════════════════════
+     SCREEN 5 — BOOKING SUCCESS + AI RECOMMENDATIONS
+════════════════════════════════════════════════════ -->
+<nav>
+  <span class="brand">TableBook</span>
+  <ul>
+    <li><a href="#">Restaurants</a></li>
+    <li><span class="nav-user">Sofia M.</span></li>
+    <li><a href="#">My Bookings</a></li>
+  </ul>
+</nav>
+
+<div class="page" id="success" style="max-width:620px">
+  <div class="screen-label">Screen 5 — Booking Confirmed + AI Picks</div>
+  <div class="card" style="border-top:4px solid #22c55e">
+    <h3 style="color:#22c55e;font-size:1.25rem;margin-bottom:1rem">✓ Booking Confirmed!</h3>
+    <p><strong>Restaurant:</strong> La Dolce Vita</p>
+    <p style="margin-top:.35rem"><strong>Date:</strong> Saturday, 14 June 2026 at 19:30</p>
+    <p style="margin-top:.35rem"><strong>Table:</strong> A1 · Window seat</p>
+    <p style="margin-top:.35rem"><strong>Party size:</strong> 2 guests</p>
+    <p style="margin-top:.35rem"><strong>Status:</strong> <span class="badge badge-pending">Pending</span></p>
+
+    <div class="ai-box">
+      <h4><span class="sparkle">✨</span> AI Dish Recommendations for Your Mood</h4>
+      <div class="dish-row">
+        <span class="dish-name">Risotto al Tartufo</span>
+        <span class="dish-reason">Its velvety truffle-scented Arborio rice is the very definition of the indulgent creamy experience you're craving tonight.</span>
+      </div>
+      <div class="dish-row">
+        <span class="dish-name">Spaghetti Carbonara</span>
+        <span class="dish-reason">Rich guanciale and Pecorino give this classic a deep savoury depth that pairs perfectly with a truffle mood.</span>
+      </div>
+      <div class="dish-row">
+        <span class="dish-name">Arancini di Riso</span>
+        <span class="dish-reason">The molten mozzarella and truffle-oil centre make these a luxurious opener before your main indulgence.</span>
+      </div>
+    </div>
+
+    <button class="btn btn-secondary" style="margin-top:1.25rem">View My Bookings</button>
+  </div>
+</div>
+
+<hr class="screen-sep">
+
+<!-- ═══════════════════════════════════════════════════
+     SCREEN 6 — MY BOOKINGS (Customer)
+════════════════════════════════════════════════════ -->
+<nav>
+  <span class="brand">TableBook</span>
+  <ul>
+    <li><a href="#">Restaurants</a></li>
+    <li><span class="nav-user">Sofia M.</span></li>
+    <li><a href="#" style="color:#e94560;font-weight:600">My Bookings</a></li>
+    <li><a href="#">Logout</a></li>
+  </ul>
+</nav>
+
+<div class="page" id="mybookings">
+  <div class="screen-label">Screen 6 — My Bookings</div>
+  <h2>My Bookings</h2>
+  <div class="card-grid">
+
+    <div class="card">
+      <h3>La Dolce Vita</h3>
+      <p>14 Rosewood Lane, Midtown</p>
+      <p style="margin-top:.6rem"><strong>Date:</strong> 14 Jun 2026 at 19:30</p>
+      <p><strong>Table:</strong> A1 · 2 guests</p>
+      <p style="margin-top:.35rem"><strong>Status:</strong> <span class="badge badge-confirmed">Confirmed</span></p>
+      <div class="ai-box" style="margin-top:1rem;padding:.85rem 1rem">
+        <h4 style="font-size:.85rem"><span class="sparkle">✨</span> AI Picks</h4>
+        <div style="font-size:.8rem;margin-top:.4rem"><strong>Risotto al Tartufo</strong> — indulgent truffle match</div>
+        <div style="font-size:.8rem;margin-top:.25rem"><strong>Carbonara</strong> — rich and creamy</div>
+        <div style="font-size:.8rem;margin-top:.25rem"><strong>Arancini di Riso</strong> — truffle starter</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Sakura Omakase</h3>
+      <p>88 Blossom St, Riverside</p>
+      <p style="margin-top:.6rem"><strong>Date:</strong> 2 May 2026 at 20:00</p>
+      <p><strong>Table:</strong> T3 · 4 guests</p>
+      <p style="margin-top:.35rem"><strong>Status:</strong> <span class="badge badge-cancelled">Cancelled</span></p>
+    </div>
+
+  </div>
+</div>
+
+<hr class="screen-sep">
+
+<!-- ═══════════════════════════════════════════════════
+     SCREEN 7 — ADMIN MANAGE BOOKINGS
+════════════════════════════════════════════════════ -->
+<nav>
+  <span class="brand">TableBook</span>
+  <ul>
+    <li><a href="#" style="color:#e94560;font-weight:600">Admin Panel</a></li>
+    <li><span class="nav-user">Admin: Marco</span></li>
+    <li><a href="#">Logout</a></li>
+  </ul>
+</nav>
+
+<div class="admin-layout" id="admin-bookings">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h4>Admin Menu</h4>
+    <a class="sidebar-link" href="#"><span class="icon">🏠</span>Dashboard</a>
+    <a class="sidebar-link" href="#"><span class="icon">🍽️</span>Restaurants</a>
+    <a class="sidebar-link" href="#"><span class="icon">🪑</span>Tables</a>
+    <a class="sidebar-link" href="#"><span class="icon">📋</span>Menu Items</a>
+    <a class="sidebar-link active" href="#"><span class="icon">📅</span>Bookings</a>
+  </div>
+
+  <!-- Main -->
+  <div>
+    <div class="screen-label">Screen 7 — Admin: Manage Bookings</div>
+
+    <div class="stat-grid">
+      <div class="stat-card"><div class="num">24</div><div class="lbl">Total Bookings</div></div>
+      <div class="stat-card"><div class="num" style="color:#f59e0b">9</div><div class="lbl">Pending</div></div>
+      <div class="stat-card"><div class="num" style="color:#22c55e">13</div><div class="lbl">Confirmed</div></div>
+      <div class="stat-card"><div class="num" style="color:#ef4444">2</div><div class="lbl">Cancelled</div></div>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Restaurant</th>
+          <th>Table</th>
+          <th>Date &amp; Time</th>
+          <th>Party</th>
+          <th>Status</th>
+          <th>AI Recs</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div style="font-weight:600">Sofia Martínez</div><div style="color:#aaa;font-size:.78rem">sofia@email.com</div></td>
+          <td>La Dolce Vita</td>
+          <td>A1</td>
+          <td>14 Jun · 19:30</td>
+          <td>2</td>
+          <td><span class="badge badge-pending">Pending</span></td>
+          <td style="font-size:.78rem;color:#555">Risotto al Tartufo<br>Carbonara<br>Arancini</td>
+          <td><div class="flex-gap"><button class="btn btn-success btn-sm">Confirm</button><button class="btn btn-danger btn-sm">Cancel</button></div></td>
+        </tr>
+        <tr>
+          <td><div style="font-weight:600">James O'Brien</div><div style="color:#aaa;font-size:.78rem">james@email.com</div></td>
+          <td>Sakura Omakase</td>
+          <td>T3</td>
+          <td>16 Jun · 20:00</td>
+          <td>4</td>
+          <td><span class="badge badge-confirmed">Confirmed</span></td>
+          <td style="color:#aaa;font-size:.8rem">—</td>
+          <td><button class="btn btn-danger btn-sm">Cancel</button></td>
+        </tr>
+        <tr>
+          <td><div style="font-weight:600">Priya Sharma</div><div style="color:#aaa;font-size:.78rem">priya@email.com</div></td>
+          <td>Bistro Lumière</td>
+          <td>B2</td>
+          <td>18 Jun · 12:30</td>
+          <td>3</td>
+          <td><span class="badge badge-cancelled">Cancelled</span></td>
+          <td style="color:#aaa;font-size:.8rem">—</td>
+          <td><span style="color:#ccc;font-size:.8rem">—</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<hr class="screen-sep">
+
+<!-- ═══════════════════════════════════════════════════
+     SCREEN 8 — ADMIN MANAGE RESTAURANTS
+════════════════════════════════════════════════════ -->
+<nav>
+  <span class="brand">TableBook</span>
+  <ul>
+    <li><a href="#" style="color:#e94560;font-weight:600">Admin Panel</a></li>
+    <li><span class="nav-user">Admin: Marco</span></li>
+    <li><a href="#">Logout</a></li>
+  </ul>
+</nav>
+
+<div class="admin-layout" id="admin-restaurants">
+  <div class="sidebar">
+    <h4>Admin Menu</h4>
+    <a class="sidebar-link" href="#"><span class="icon">🏠</span>Dashboard</a>
+    <a class="sidebar-link active" href="#"><span class="icon">🍽️</span>Restaurants</a>
+    <a class="sidebar-link" href="#"><span class="icon">🪑</span>Tables</a>
+    <a class="sidebar-link" href="#"><span class="icon">📋</span>Menu Items</a>
+    <a class="sidebar-link" href="#"><span class="icon">📅</span>Bookings</a>
+  </div>
+  <div>
+    <div class="screen-label">Screen 8 — Admin: Manage Restaurants</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+      <h2 style="margin-bottom:0">Restaurants</h2>
+      <button class="btn btn-primary">+ Add Restaurant</button>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>Name</th><th>Cuisine</th><th>Address</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr><td><strong>La Dolce Vita</strong></td><td>Italian</td><td>14 Rosewood Lane, Midtown</td><td><div class="flex-gap"><button class="btn btn-secondary btn-sm">Edit</button><button class="btn btn-danger btn-sm">Delete</button></div></td></tr>
+        <tr><td><strong>Sakura Omakase</strong></td><td>Japanese</td><td>88 Blossom St, Riverside</td><td><div class="flex-gap"><button class="btn btn-secondary btn-sm">Edit</button><button class="btn btn-danger btn-sm">Delete</button></div></td></tr>
+        <tr><td><strong>Bistro Lumière</strong></td><td>French</td><td>3 Rue de Fleurs, Uptown</td><td><div class="flex-gap"><button class="btn btn-secondary btn-sm">Edit</button><button class="btn btn-danger btn-sm">Delete</button></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<hr class="screen-sep">
+
+<!-- ═══════════════════════════════════════════════════
+     SCREEN 9 — LOGIN
+════════════════════════════════════════════════════ -->
+<nav>
+  <span class="brand">TableBook</span>
+  <ul>
+    <li><a href="#">Restaurants</a></li>
+    <li><a href="#">Login</a></li>
+    <li><a href="#">Register</a></li>
+  </ul>
+</nav>
+
+<div id="login">
+  <div class="auth-box">
+    <div class="screen-label" style="display:block;text-align:center;margin-bottom:1.25rem">Screen 9 — Login</div>
+    <h2>Sign In</h2>
+    <div class="form-group"><label>Email</label><input type="email" value="sofia@email.com"/></div>
+    <div class="form-group"><label>Password</label><input type="password" value="••••••••"/></div>
+    <button class="btn btn-primary" style="width:100%;margin-top:.25rem;padding:.7rem">Sign In</button>
+    <p class="divider">Don't have an account? <a href="#" style="color:#e94560;font-weight:600">Register</a></p>
+  </div>
+</div>
+
+<div style="height:3rem"></div>
+</body>
+</html>

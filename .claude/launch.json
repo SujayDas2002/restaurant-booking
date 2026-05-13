@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mockup",
+      "runtimeExecutable": "C:\\Program Files\\Java\\jdk-21\\bin\\jwebserver.exe",
+      "runtimeArgs": ["-p", "4321", "-d", "C:\\Users\\2479561\\Desktop\\Restraunt-booking\\mockup"],
+      "port": 4321
+    }
+  ]
+}

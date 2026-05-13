@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Claude_Preview__preview_start",
+      "Bash(ls \"/c/Program Files/Java/jdk-21/bin/\" | head -5; ls \"/c/Program Files/Amazon/AWSCLIV2/\" | head -5)",
+      "PowerShell(Get-Command python, python3, node, npx, java -ErrorAction SilentlyContinue)",
+      "Bash(find /c/Users/2479561/AppData/Local -name \"python.exe\" 2>/dev/null | head -5; find /c/Users/2479561/AppData/Local -name \"node.exe\" 2>/dev/null | head -5)",
+      "mcp__Claude_in_Chrome__list_connected_browsers",
+      "Bash(ls \"/c/Program Files/Java/jdk-21/bin/\" | grep -i web)",
+      "Bash(git --version)"
+    ]
+  }
+}
